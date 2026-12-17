@@ -483,7 +483,7 @@ function renderCatalog() {
     // Detailed exam specs text for card
     let examSummary;
     if (uni.ieltsRequired === false) {
-      examSummary = `<span class="spec-val" style="color: #059669;" title="${state.lang === 'ru' ? uni.ieltsAlternativeNote : t('detailsRussianOnly')}">${t('noIeltsAlternativeShort')}</span>`;
+      examSummary = `<span class="spec-val" style="color: var(--success);" title="${state.lang === 'ru' ? uni.ieltsAlternativeNote : t('detailsRussianOnly')}">${t('noIeltsAlternativeShort')}</span>`;
     } else if (uni.ieltsRequired === true && uni.minIELTS != null) {
       examSummary = `<span class="spec-val">${t('ieltsMinBadge').replace('{min}', uni.minIELTS).replace('{recommended}', uni.recommendedIELTS ?? uni.minIELTS)}</span>`;
     } else {
@@ -846,8 +846,8 @@ function openCompareModal() {
                     ? `<span class="badge badge-ielts-req" style="font-size: 0.8rem;">${t('ieltsMinBadge').replace('{min}', u.minIELTS).replace('{recommended}', u.recommendedIELTS ?? u.minIELTS)}</span>`
                     : `<span class="badge">${t('verificationNote')}</span>`}
               </div>
-              <div style="font-size: 0.78rem; color: #1e3a8a; font-weight: 700; margin-bottom: 4px;">${state.lang === 'ru' ? u.ieltsNote || '' : t('detailsRussianOnly')}</div>
-              <div style="font-size: 0.76rem; color: #334155;"><strong>${t('ieltsAlternatives')}:</strong> ${state.lang === 'ru' ? u.ieltsAlternativeNote || t('verificationNote') : t('detailsRussianOnly')}</div>
+              <div style="font-size: 0.78rem; color: var(--primary); font-weight: 700; margin-bottom: 4px;">${state.lang === 'ru' ? u.ieltsNote || '' : t('detailsRussianOnly')}</div>
+              <div style="font-size: 0.76rem; color: var(--text-main);"><strong>${t('ieltsAlternatives')}:</strong> ${state.lang === 'ru' ? u.ieltsAlternativeNote || t('verificationNote') : t('detailsRussianOnly')}</div>
               ${u.minSAT ? `<div style="font-size: 0.78rem; margin-top: 4px;"><strong>SAT:</strong> ${t('minimumLabel')} ${u.minSAT} (${t('recommendedLabel')} ${u.recommendedSAT || u.minSAT}+)</div>` : ''}
               ${u.minTOEFL ? `<div style="font-size: 0.78rem;"><strong>TOEFL:</strong> ${t('minimumLabel')} ${u.minTOEFL} (${t('recommendedLabel')} ${u.recommendedTOEFL || u.minTOEFL}+)</div>` : ''}
               ${u.minDuolingo ? `<div style="font-size: 0.78rem;"><strong>Duolingo:</strong> ${t('minimumLabel')} ${u.minDuolingo} (${t('recommendedLabel')} ${u.recommendedDuolingo || u.minDuolingo}+)</div>` : ''}
@@ -859,7 +859,7 @@ function openCompareModal() {
           ${unis.map(u => `
             <td>
               <strong>${u.tuitionUSD == null ? t('verificationNote') : u.tuitionUSD === 0 ? t('tuitionFree') : '$' + u.tuitionUSD.toLocaleString() + ' / ' + t('perYear')}</strong>
-              <div style="font-size: 0.76rem; color: #64748b;">${state.lang === 'ru' ? u.tuitionLocal : ''}</div>
+              <div style="font-size: 0.76rem; color: var(--text-muted);">${state.lang === 'ru' ? u.tuitionLocal : ''}</div>
             </td>
           `).join('')}
         </tr>
@@ -868,7 +868,7 @@ function openCompareModal() {
           ${unis.map(u => `
             <td>
               <strong>${u.livingCostUSDMonth.total == null ? t('verificationNote') : `~$${u.livingCostUSDMonth.total} / ${t('perMonth')}`}</strong>
-              <div style="font-size: 0.74rem; color: #64748b;">
+              <div style="font-size: 0.74rem; color: var(--text-muted);">
                 ${t('livingHousing')}: ${u.livingCostUSDMonth.housing == null ? t('verificationNote') : `~$${u.livingCostUSDMonth.housing}`}<br>
                 ${t('livingFood')}: ${u.livingCostUSDMonth.food == null ? t('verificationNote') : `~$${u.livingCostUSDMonth.food}`}<br>
                 ${t('flightFromBishkek')}: ${u.livingCostUSDMonth.flightBishkek == null ? t('verificationNote') : `~$${u.livingCostUSDMonth.flightBishkek}`}
@@ -894,7 +894,7 @@ function openCompareModal() {
           ${unis.map(u => `
             <td>
               <strong>${state.lang === 'ru' ? u.grantType || t('verificationNote') : t('detailsRussianOnly')}</strong>
-              <div style="font-size: 0.78rem; margin-top: 4px; color: #475569;">${state.lang === 'ru' ? u.grantDetails || t('verificationNote') : t('detailsRussianOnly')}</div>
+              <div style="font-size: 0.78rem; margin-top: 4px; color: var(--text-muted);">${state.lang === 'ru' ? u.grantDetails || t('verificationNote') : t('detailsRussianOnly')}</div>
             </td>
           `).join('')}
         </tr>
@@ -906,13 +906,13 @@ function openCompareModal() {
           <td>${t('compareParamVisa')}</td>
           ${unis.map(u => `
             <td>
-              ${state.lang === 'ru' ? `<strong>${u.visaGuideKG.embassyName || t('verificationNote')}</strong><div style="font-size: 0.76rem; color: #64748b; margin-top: 4px;">${u.visaGuideKG.address || t('verificationNote')}</div><div style="font-size: 0.76rem; margin-top: 4px;">${t('visaFinancialProof')}: ${u.visaGuideKG.bankProof || t('verificationNote')}</div>` : t('detailsRussianOnly')}
+              ${state.lang === 'ru' ? `<strong>${u.visaGuideKG.embassyName || t('verificationNote')}</strong><div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;">${u.visaGuideKG.address || t('verificationNote')}</div><div style="font-size: 0.76rem; margin-top: 4px;">${t('visaFinancialProof')}: ${u.visaGuideKG.bankProof || t('verificationNote')}</div>` : t('detailsRussianOnly')}
             </td>
           `).join('')}
         </tr>
         <tr>
           <td>${t('compareParamDeadline')}</td>
-          ${unis.map(u => `<td><strong style="color: #d97706;">${getUniversityDeadlineLabel({ name: u.nextDeadline, date: u.deadlineDate })}</strong></td>`).join('')}
+          ${unis.map(u => `<td><strong style="color: var(--warning);">${getUniversityDeadlineLabel({ name: u.nextDeadline, date: u.deadlineDate })}</strong></td>`).join('')}
         </tr>
       </tbody>
     </table>
@@ -960,7 +960,7 @@ function openUniModal(uniId) {
 
       <div class="guide-section-block">
         <h4 class="guide-block-title">Об университете</h4>
-        <p style="font-size: 0.95rem; color: #334155; line-height: 1.6; margin-bottom: 14px;">
+        <p style="font-size: 0.95rem; color: var(--text-main); line-height: 1.6; margin-bottom: 14px;">
           ${uni.name} (${uni.nativeName}) — ведущее учебное заведение в ${uni.country}, занимающее #${uni.qsRank} место в мировом рейтинге QS и #${uni.theRank} по версии Times Higher Education. Процент зачисления составляет около ${uni.acceptanceRate}.
         </p>
       </div>
@@ -970,35 +970,35 @@ function openUniModal(uniId) {
         <div class="cost-breakdown-grid">
           <div class="breakdown-card">
             <span class="breakdown-title">Обучение в год</span>
-            <span class="breakdown-amount" style="color: ${uni.tuitionUSD === 0 ? '#059669' : '#1e3a8a'}">
+            <span class="breakdown-amount" style="color: ${uni.tuitionUSD === 0 ? 'var(--success)' : 'var(--primary)'}">
               ${uni.tuitionUSD === 0 ? 'Бесплатно' : '$' + uni.tuitionUSD.toLocaleString()}
             </span>
-            <span style="font-size: 0.74rem; color: #64748b;">${uni.tuitionLocal}</span>
+            <span style="font-size: 0.74rem; color: var(--text-muted);">${uni.tuitionLocal}</span>
           </div>
           <div class="breakdown-card">
             <span class="breakdown-title">Проживание / Общежитие</span>
             <span class="breakdown-amount">~$${uni.livingCostUSDMonth.housing}</span>
-            <span style="font-size: 0.74rem; color: #64748b;">в месяц</span>
+            <span style="font-size: 0.74rem; color: var(--text-muted);">в месяц</span>
           </div>
           <div class="breakdown-card">
             <span class="breakdown-title">Питание и супермаркет</span>
             <span class="breakdown-amount">~$${uni.livingCostUSDMonth.food}</span>
-            <span style="font-size: 0.74rem; color: #64748b;">в месяц</span>
+            <span style="font-size: 0.74rem; color: var(--text-muted);">в месяц</span>
           </div>
           <div class="breakdown-card">
             <span class="breakdown-title">Медицинская страховка</span>
             <span class="breakdown-amount">~$${uni.livingCostUSDMonth.insurance}</span>
-            <span style="font-size: 0.74rem; color: #64748b;">в месяц</span>
+            <span style="font-size: 0.74rem; color: var(--text-muted);">в месяц</span>
           </div>
           <div class="breakdown-card">
             <span class="breakdown-title">Транспорт</span>
             <span class="breakdown-amount">~$${uni.livingCostUSDMonth.transport}</span>
-            <span style="font-size: 0.74rem; color: #64748b;">в месяц</span>
+            <span style="font-size: 0.74rem; color: var(--text-muted);">в месяц</span>
           </div>
           <div class="breakdown-card">
             <span class="breakdown-title">✈ Перелет из Бишкека</span>
             <span class="breakdown-amount">~$${uni.livingCostUSDMonth.flightBishkek}</span>
-            <span style="font-size: 0.74rem; color: #64748b;">в одну сторону</span>
+            <span style="font-size: 0.74rem; color: var(--text-muted);">в одну сторону</span>
           </div>
         </div>
       </div>
@@ -1045,8 +1045,8 @@ function openUniModal(uniId) {
             <td>Требование к IELTS:</td>
             <td>
               ${!uni.ieltsRequired
-                ? '<strong style="color: #059669;">✓ IELTS НЕ ОБЯЗАТЕЛЕН</strong>'
-                : '<strong>Минимальный порог: ' + uni.minIELTS + '</strong> <br><strong style="color: #2563eb;">Рекомендуемый для 100% гранта: ' + uni.recommendedIELTS + '+</strong>'}
+                ? '<strong style="color: var(--success);">✓ IELTS НЕ ОБЯЗАТЕЛЕН</strong>'
+                : '<strong>Минимальный порог: ' + uni.minIELTS + '</strong> <br><strong style="color: var(--accent);">Рекомендуемый для 100% гранта: ' + uni.recommendedIELTS + '+</strong>'}
             </td>
           </tr>
           <tr>
@@ -1079,7 +1079,7 @@ function openUniModal(uniId) {
           </tr>
           <tr>
             <td>Ближайший дедлайн приема:</td>
-            <td><strong style="color: #d97706;">${uni.nextDeadline} (${uni.intakeSeason})</strong></td>
+            <td><strong style="color: var(--warning);">${uni.nextDeadline} (${uni.intakeSeason})</strong></td>
           </tr>
         </table>
       </div>
@@ -1097,14 +1097,14 @@ function openUniModal(uniId) {
 
       <div class="guide-section-block">
         <h4 class="guide-block-title">Доступные стипендиальные программы</h4>
-        <ul style="padding-left: 20px; line-height: 1.8; color: #334155;">
+        <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-main);">
           ${uni.grantNames.map(g => `<li><strong>${g}</strong></li>`).join('')}
         </ul>
       </div>
 
       <div class="guide-section-block">
         <h4 class="guide-block-title">Как получить финансирование</h4>
-        <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin-bottom: 16px;">
+        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">
           Подача на стипендию обычно осуществляется одновременно с подачей документов в университет либо через национальные межправительственные платформы.
         </p>
         <a href="${uni.grantLink}" target="_blank" rel="noopener noreferrer" class="btn-calc-apply" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
@@ -1234,6 +1234,23 @@ function closeAllModals() {
 
 // Initialize Event Listeners
 function initEventListeners() {
+  // Theme Switcher
+  const themeToggle = document.getElementById('theme-toggle');
+  const applyTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('edupath_theme', theme);
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
+      themeToggle.setAttribute('title', theme === 'dark' ? 'Светлая тема' : 'Тёмная тема');
+    }
+  };
+  if (themeToggle) {
+    applyTheme(document.documentElement.dataset.theme || 'light');
+    themeToggle.addEventListener('click', () => {
+      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+
   // Language Switcher
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1470,6 +1487,14 @@ function initEventListeners() {
   if (mobileBtn && sidebar) {
     mobileBtn.addEventListener('click', () => {
       sidebar.classList.toggle('mobile-open');
+      mobileBtn.setAttribute('aria-expanded', String(sidebar.classList.contains('mobile-open')));
+    });
+  }
+  const mobileFilterClose = document.getElementById('mobile-filter-close');
+  if (mobileFilterClose && sidebar) {
+    mobileFilterClose.addEventListener('click', () => {
+      sidebar.classList.remove('mobile-open');
+      document.getElementById('mobile-filter-trigger')?.setAttribute('aria-expanded', 'false');
     });
   }
 
@@ -1481,6 +1506,10 @@ function initEventListeners() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAllModals();
+    if (e.key === 'Escape') {
+      closeAllModals();
+      document.getElementById('filters-sidebar')?.classList.remove('mobile-open');
+      document.getElementById('mobile-filter-trigger')?.setAttribute('aria-expanded', 'false');
+    }
   });
 }

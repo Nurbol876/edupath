@@ -133,6 +133,66 @@ function renderUniversityPage(universityId) {
       return `<li>${escapeUniversityHtml(title)}</li>`;
     }).join('')}</ul>`
     : `<p>${t('verificationNote')}</p>`;
+  const admissionScores = [
+    { name: 'TOEFL', minimum: university.minTOEFL, recommended: university.recommendedTOEFL },
+    { name: 'Duolingo', minimum: university.minDuolingo, recommended: university.recommendedDuolingo },
+    { name: 'SAT', minimum: university.minSAT, recommended: university.recommendedSAT }
+  ].filter(test => test.minimum != null || test.recommended != null);
+  const admissionScoreList = admissionScores.length
+    ? `<div class="university-facts-grid">${admissionScores.map(test => {
+      const scores = [
+        test.minimum != null ? `${t('minimumLabel')} ${escapeUniversityHtml(test.minimum)}` : '',
+        test.recommended != null ? `${t('recommendedLabel')} ${escapeUniversityHtml(test.recommended)}` : ''
+      ].filter(Boolean).join(' · ');
+      return `<div><strong>${test.name}</strong><span>${scores}</span></div>`;
+    }).join('')}</div>`
+    : '';
+  const ieltsScores = [
+    university.minIELTS != null ? `${t('minimumLabel')} ${escapeUniversityHtml(university.minIELTS)}` : '',
+    university.recommendedIELTS != null ? `${t('recommendedLabel')} ${escapeUniversityHtml(university.recommendedIELTS)}` : ''
+  ].filter(Boolean);
+  const ieltsRequirement = university.ieltsRequired === false
+    ? [t('badgeNoIelts'), ...ieltsScores].join(' · ')
+    : ieltsScores.length ? ieltsScores.join(' · ') : t('verificationNote');
+  const admissionContacts = university.admissionInfoKG && university.admissionInfoKG.contacts || {};
+  const contactLabels = {
+    page: 'contactPage',
+    email: 'contactEmail',
+    generalEmail: 'contactGeneralEmail',
+    documentsEmail: 'contactDocumentsEmail',
+    phone: 'contactPhone',
+    address: 'contactAddress'
+  };
+  const contactItems = Object.entries(admissionContacts).flatMap(([key, value]) => {
+    if (typeof value !== 'string' || !value.trim() || !contactLabels[key]) return [];
+    const label = t(contactLabels[key]);
+    if (key === 'page') {
+      const url = safeExternalUrl(value);
+      return url
+        ? [`<li><strong>${label}:</strong> <a href="${url}" target="_blank" rel="noopener noreferrer">${escapeUniversityHtml(value)} ↗</a></li>`]
+        : [];
+    }
+    if (key.endsWith('Email') || key === 'email') {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return [];
+      return [`<li><strong>${label}:</strong> <a href="mailto:${encodeURI(value)}">${escapeUniversityHtml(value)}</a></li>`];
+    }
+    if (key === 'phone') {
+      const phoneHref = value.replace(/[^\d+]/g, '');
+      return phoneHref
+        ? [`<li><strong>${label}:</strong> <a href="tel:${phoneHref}">${escapeUniversityHtml(value)}</a></li>`]
+        : [];
+    }
+    return [`<li><strong>${label}:</strong> ${escapeUniversityHtml(value)}</li>`];
+  });
+  if (!contactItems.length) {
+    const contactUrl = safeExternalUrl(university.applicationPortal || university.officialWebsite);
+    if (contactUrl) {
+      contactItems.push(`<li><a href="${contactUrl}" target="_blank" rel="noopener noreferrer">${t('contactUniversity')} ↗</a></li>`);
+    }
+  }
+  const admissionContactList = contactItems.length
+    ? `<ul class="university-contact-list">${contactItems.join('')}</ul>`
+    : `<p>${t('verificationNote')}</p>`;
   const originalVisa = university.visaGuideKG;
   const visaLabelKeys = {
     embassyName: 'visaEmbassy',
@@ -232,9 +292,12 @@ function renderUniversityPage(universityId) {
 
       <section class="university-info-section">
         <h2>${t('tabAdmission11')}</h2>
-        <p>${t('requirementsIELTS')} ${university.ieltsRequired === false ? t('badgeNoIelts') : university.minIELTS == null ? t('verificationNote') : escapeUniversityHtml(university.minIELTS)}</p>
+        <p>${t('requirementsIELTS')} ${ieltsRequirement}</p>
+        ${admissionScoreList}
         <p>${t('calcGpaLabel')} ${university.minGPA == null ? t('verificationNote') : escapeUniversityHtml(university.minGPA)}</p>
         ${documentList}
+        <h3>${t('admissionContacts')}</h3>
+        ${admissionContactList}
       </section>
 
       <section class="university-info-section">

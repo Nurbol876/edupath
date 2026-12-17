@@ -47,6 +47,40 @@
   --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #93c5fd;
+  --primary-hover: #60a5fa;
+  --primary-light: #172033;
+  --primary-border: #334155;
+  --accent: #38bdf8;
+  --accent-light: #172033;
+  --success: #34d399;
+  --success-light: #102c27;
+  --success-border: #1d5a48;
+  --warning: #fbbf24;
+  --warning-light: #302716;
+  --warning-border: #6b5120;
+  --danger: #f87171;
+  --danger-light: #351d24;
+  --danger-border: #67313a;
+  --purple: #c4b5fd;
+  --purple-light: #251e3d;
+  --purple-border: #4c3b70;
+  --text-main: #e5edf7;
+  --text-muted: #a7b3c4;
+  --text-light: #7f8ba0;
+  --bg-page: #0b1120;
+  --bg-card: #111827;
+  --bg-hover: #1b2536;
+  --border-color: #263246;
+  --border-subtle: #37455a;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 18px rgba(0, 0, 0, 0.22);
+  --shadow-lg: 0 16px 30px rgba(0, 0, 0, 0.26);
+  --shadow-xl: 0 24px 45px rgba(0, 0, 0, 0.32);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -97,11 +131,15 @@ button, input, select, textarea {
   transition: var(--transition);
 }
 
+:root[data-theme="dark"] .site-header {
+  background: rgba(11, 17, 32, 0.88);
+}
+
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: 68px;
 }
 
 .brand-wrapper {
@@ -114,14 +152,10 @@ button, input, select, textarea {
 .brand-logo-icon {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
   border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 22px;
-  box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+  display: block;
+  flex: 0 0 44px;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
 }
 
 .brand-text {
@@ -146,6 +180,10 @@ button, input, select, textarea {
   padding: 1px 4px;
 }
 
+:root[data-theme="dark"] .brand-flag-badge {
+  background: #3b1f2a;
+}
+
 .brand-subtitle {
   font-size: 0.76rem;
   font-weight: 500;
@@ -155,11 +193,15 @@ button, input, select, textarea {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
+  padding: 4px;
+  background: color-mix(in srgb, var(--bg-hover) 72%, transparent);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
 }
 
 .nav-link {
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: var(--radius-full);
   font-size: 0.9rem;
   font-weight: 600;
@@ -192,6 +234,30 @@ button, input, select, textarea {
   gap: 12px;
 }
 
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  color: var(--primary);
+  border-color: var(--primary-border);
+  transform: translateY(-1px);
+}
+
+.theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: none; }
+:root[data-theme="dark"] .theme-icon-moon { display: block; }
+
 .lang-switch {
   display: flex;
   align-items: center;
@@ -214,7 +280,7 @@ button, input, select, textarea {
 }
 
 .lang-btn.active {
-  background: #fff;
+  background: var(--bg-card);
   color: var(--primary);
   box-shadow: var(--shadow-sm);
 }
@@ -244,19 +310,63 @@ button, input, select, textarea {
   overflow: hidden;
 }
 
+:root[data-theme="dark"] .hero-section {
+  background: linear-gradient(180deg, #0b1120 0%, #10182a 100%);
+}
+
+.hero-section::before,
+.hero-section::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(8px);
+  opacity: 0.42;
+  animation: heroFloat 14s ease-in-out infinite alternate;
+}
+
+.hero-section::before {
+  left: -180px;
+  top: 20px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.32), rgba(56, 189, 248, 0));
+}
+
+.hero-section::after {
+  right: -160px;
+  bottom: -120px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.28), rgba(99, 102, 241, 0));
+  animation-duration: 18s;
+  animation-direction: alternate-reverse;
+}
+
+:root[data-theme="dark"] .hero-pill {
+  background: var(--success-light);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+@keyframes heroFloat {
+  from { transform: translate3d(-20px, -10px, 0) scale(0.95); }
+  to { transform: translate3d(35px, 24px, 0) scale(1.08); }
+}
+
 .hero-content {
   text-align: center;
   max-width: 860px;
   margin: 0 auto 32px;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
+  background: var(--success-light);
+  border: 1px solid var(--success-border);
+  color: var(--success);
   font-size: 0.82rem;
   font-weight: 700;
   padding: 5px 14px;
@@ -311,7 +421,7 @@ button, input, select, textarea {
 }
 
 .hero-stat-card {
-  background: #fff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 16px 14px;
@@ -421,17 +531,17 @@ button, input, select, textarea {
 }
 
 .badge-no-ielts {
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #6ee7b7;
+  background: var(--success-light);
+  color: var(--success);
+  border: 1px solid var(--success-border);
   font-weight: 800;
   box-shadow: 0 1px 2px rgba(6, 95, 70, 0.08);
 }
 
 .badge-ielts-req {
-  background: #f8fafc;
-  color: #475569;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
   font-weight: 600;
 }
 
@@ -620,6 +730,21 @@ button, input, select, textarea {
   text-decoration: none;
 }
 
+.mobile-filter-close {
+  display: none;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .filter-group {
   margin-bottom: 22px;
   padding-bottom: 18px;
@@ -657,7 +782,7 @@ button, input, select, textarea {
   position: relative;
   width: 44px;
   height: 24px;
-  background: #cbd5e1;
+  background: var(--border-subtle);
   border-radius: var(--radius-full);
   transition: var(--transition);
   flex-shrink: 0;
@@ -670,7 +795,7 @@ button, input, select, textarea {
   left: 2px;
   width: 20px;
   height: 20px;
-  background: #fff;
+  background: var(--bg-card);
   border-radius: 50%;
   transition: var(--transition);
   box-shadow: 0 1px 3px rgba(0,0,0,0.2);
@@ -699,7 +824,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   width: 100%;
   height: 6px;
   border-radius: 3px;
-  background: #e2e8f0;
+  background: var(--border-color);
   outline: none;
   accent-color: var(--primary);
   cursor: pointer;
@@ -776,7 +901,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 
 .filter-select:focus {
   border-color: var(--primary);
-  background: #fff;
+  background: var(--bg-card);
 }
 
 /* ==========================================================================
@@ -793,7 +918,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #fff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 10px 16px;
@@ -829,7 +954,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 
 .search-input:focus {
   border-color: var(--primary);
-  background: #fff;
+  background: var(--bg-card);
   box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.08);
 }
 
@@ -853,7 +978,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-main);
-  background: #fff;
+  background: var(--bg-card);
   outline: none;
   cursor: pointer;
 }
@@ -872,7 +997,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #fff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   padding: 3px 10px;
   border-radius: var(--radius-full);
@@ -912,7 +1037,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 }
 
 .uni-card {
-  background: #fff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -969,7 +1094,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 }
 
 .card-country-badge {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bg-card);
   backdrop-filter: blur(4px);
   padding: 4px 10px;
   border-radius: var(--radius-full);
@@ -992,7 +1117,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--bg-card);
   backdrop-filter: blur(4px);
   border: none;
   cursor: pointer;
@@ -1005,19 +1130,19 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 }
 
 .card-icon-btn:hover {
-  background: #fff;
+  background: var(--bg-hover);
   color: var(--primary);
   transform: scale(1.08);
 }
 
 .card-icon-btn.is-fav {
   color: #ef4444;
-  background: #fff;
+  background: var(--bg-card);
 }
 
 .card-icon-btn.is-compare {
   color: var(--accent);
-  background: #fff;
+  background: var(--bg-card);
 }
 
 .card-media-bottom {
@@ -1064,25 +1189,25 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 
 .card-chance-ribbon.high {
   background: var(--success-light);
-  color: #065f46;
+  color: var(--success);
   border-color: var(--success-border);
 }
 
 .card-chance-ribbon.moderate {
   background: var(--warning-light);
-  color: #92400e;
+  color: var(--warning);
   border-color: var(--warning-border);
 }
 
 .card-chance-ribbon.challenging {
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--bg-hover);
+  color: var(--text-muted);
   border-color: var(--border-color);
 }
 
 .card-chance-ribbon.over-budget {
   background: var(--danger-light);
-  color: #991b1b;
+  color: var(--danger);
   border-color: var(--danger-border);
 }
 
@@ -1131,27 +1256,27 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 }
 
 .badge-direct-11 {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
+  background: var(--success-light);
+  color: var(--success);
+  border: 1px solid var(--success-border);
 }
 
 .badge-need-foundation {
-  background: #fffbeb;
-  color: #b45309;
-  border: 1px solid #fde68a;
+  background: var(--warning-light);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
 }
 
 .badge-grant {
-  background: #f5f3ff;
-  color: #6d28d9;
-  border: 1px solid #ddd6fe;
+  background: var(--purple-light);
+  color: var(--purple);
+  border: 1px solid var(--purple-border);
 }
 
 .badge-lang {
-  background: #f1f5f9;
-  color: #334155;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-hover);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
 }
 
 /* Financial Matrix Box */
@@ -1267,7 +1392,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 
 /* Empty State */
 .empty-state {
-  background: #fff;
+  background: var(--bg-card);
   border: 1px dashed var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 60px 20px;
@@ -1304,6 +1429,15 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   font-weight: 700;
   font-size: 0.88rem;
   cursor: pointer;
+}
+
+:root[data-theme="dark"] .btn-card-details,
+:root[data-theme="dark"] .btn-empty-reset {
+  color: #0b1120;
+}
+
+:root[data-theme="dark"] .btn-bar-open {
+  color: #082f49;
 }
 
 /* ==========================================================================
@@ -1348,7 +1482,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   margin-left: -6px;
   border: 2px solid #0f172a;
   border-radius: 50%;
-  background: #fff;
+  background: var(--bg-card);
   width: 28px;
   height: 28px;
   display: flex;
@@ -1408,7 +1542,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 .compare-table th:first-child, .compare-table td:first-child {
   position: sticky;
   left: 0;
-  background: #fff;
+  background: var(--bg-card);
   font-weight: 700;
   color: var(--text-muted);
   width: 220px;
@@ -1470,7 +1604,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 }
 
 .modal-window {
-  background: #fff;
+  background: var(--bg-card);
   width: 100%;
   max-width: 900px;
   max-height: 90vh;
@@ -1498,7 +1632,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   right: 14px;
   width: 36px;
   height: 36px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 50%;
   display: flex;
@@ -1512,7 +1646,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 }
 
 .btn-modal-close:hover {
-  background: #fff;
+  background: var(--bg-hover);
   color: var(--danger);
   transform: rotate(90deg);
 }
@@ -1588,7 +1722,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 .modal-tab-btn.active {
   color: var(--primary);
   border-bottom-color: var(--primary);
-  background: #fff;
+  background: var(--bg-card);
 }
 
 /* Modal Body Scroll Area */
@@ -1638,19 +1772,19 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 .alert-box.info {
   background: var(--primary-light);
   border: 1px solid var(--primary-border);
-  color: #1e3a8a;
+  color: var(--primary);
 }
 
 .alert-box.warning {
   background: var(--warning-light);
   border: 1px solid var(--warning-border);
-  color: #92400e;
+  color: var(--warning);
 }
 
 .alert-box.success {
   background: var(--success-light);
   border: 1px solid var(--success-border);
-  color: #065f46;
+  color: var(--success);
 }
 
 /* Cost Breakdown Cards in Modal */
@@ -1703,7 +1837,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 .progress-track {
   width: 100%;
   height: 8px;
-  background: #e2e8f0;
+  background: var(--bg-hover);
   border-radius: var(--radius-full);
   overflow: hidden;
 }
@@ -1726,7 +1860,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   align-items: flex-start;
   gap: 12px;
   padding: 12px 14px;
-  background: #fff;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   transition: var(--transition);
@@ -1739,8 +1873,8 @@ input[type="checkbox"]:checked + .switch-toggle::after {
 }
 
 .checklist-item.done {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
+  background: var(--success-light);
+  border-color: var(--success-border);
 }
 
 .checklist-checkbox {
@@ -1810,7 +1944,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   border: 1px solid var(--warning-border);
   border-radius: var(--radius-full);
   background: var(--warning-light);
-  color: #92400e;
+  color: var(--warning);
   font-size: 0.72rem;
   font-weight: 800;
 }
@@ -1823,7 +1957,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   border: 1px solid var(--success-border);
   border-radius: var(--radius-full);
   background: var(--success-light);
-  color: #047857;
+  color: var(--success);
   font-size: 0.72rem;
   font-weight: 800;
 }
@@ -1836,14 +1970,14 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   border: 1px solid var(--danger-border);
   border-radius: var(--radius-sm);
   background: var(--danger-light);
-  color: #991b1b;
+  color: var(--danger);
   font-size: 0.74rem;
   font-weight: 700;
 }
 
 .btn-report-error:hover {
-  background: #fee2e2;
-  color: #7f1d1d;
+  background: var(--danger-light);
+  color: var(--danger);
 }
 
 .data-load-error {
@@ -1852,7 +1986,7 @@ input[type="checkbox"]:checked + .switch-toggle::after {
   border: 1px solid var(--danger-border);
   border-radius: var(--radius-lg);
   background: var(--danger-light);
-  color: #7f1d1d;
+  color: var(--danger);
 }
 
 .data-load-error button {
@@ -2083,6 +2217,17 @@ select:focus-visible {
   gap: 12px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-section::before,
+  .hero-section::after {
+    animation: none;
+  }
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
 /* ==========================================================================
    Responsive Adaptations
    ========================================================================== */
@@ -2105,6 +2250,10 @@ select:focus-visible {
     z-index: 1001;
     max-height: 100vh;
     border-radius: 0;
+  }
+
+  .mobile-filter-close {
+    display: inline-flex;
   }
 
   .mobile-filter-trigger {
